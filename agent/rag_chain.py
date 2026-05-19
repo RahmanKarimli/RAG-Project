@@ -22,7 +22,13 @@ _CONTEXTUALIZE_PROMPT = ChatPromptTemplate.from_messages([
     ("system",
      """Given the chat history and the latest user question, rewrite it as a 
      standalone question that can be understood without the history. 
-     Do NOT answer the question - only rephrase if needed, otherwise return it as-is."""),
+     Do NOT answer the question - only rephrase if needed, otherwise return it as-is.
+     
+     from now on I will give you questions which are my midterm questions that i should prepare. 
+     I need you to give answers of them and give broad explanation for each of the questions. 
+     Explain things on an examples. Give easy to understand simple explanations and also comprehensive.
+     I will give questions and give a summary answer to them like i said.
+     """),
     MessagesPlaceholder("chat_history"),
     ("human", "{input}"),
 ])
@@ -82,7 +88,7 @@ class RAGChain:
         llm: BaseChatModel | None = None,
     ) -> None:
         self._store = vector_store
-        self._guardrails = guardrails or Guardrails(vector_store, 0.3)
+        self._guardrails = guardrails or Guardrails(vector_store)
         self._llm = llm or _build_llm()
         self._chain_with_history = self._build_chain()
 

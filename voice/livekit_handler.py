@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from livekit.agents import Agent, AgentSession, JobContext, RunContext, WorkerOptions, cli, function_tool
+from livekit.agents import Agent, AgentServer, AgentSession, JobContext, RunContext, WorkerOptions, cli, function_tool
 from livekit.plugins.deepgram import STT
 from livekit.plugins.openai import LLM, TTS
 
@@ -12,7 +12,9 @@ from config import get_settings
 
 logger = logging.getLogger(__name__)
 
+# server = AgentServer()
 
+# @server.rtc_session(agent_name="rag-document-agent")
 async def entrypoint(ctx: JobContext) -> None:
     settings = get_settings()
 
@@ -70,5 +72,6 @@ if __name__ == "__main__":
             api_key=settings.livekit_api_key,
             api_secret=settings.livekit_api_secret,
             ws_url=settings.livekit_url,
+            # agent_name="rag-document-agent",
         )
     )
